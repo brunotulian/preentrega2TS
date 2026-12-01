@@ -4,23 +4,138 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tienda de Remeras - Preentrega 2</title>
+    <title>Tienda de Remeras - Preentrega 3</title>
   </head>
   <body>
-    <div id="app" class="container py-4">
-      <header class="mb-4">
+    <div id="app" class="container">
+      <header class="header-tienda">
         <h1 id="titulo-tienda"></h1>
-        <p id="subtitulo-tienda" class="text-muted"></p>
+        <p id="subtitulo-tienda" class="subtitulo"></p>
       </header>
 
-      <main>
-        <section class="mb-4">
-          <h2>Catálogo de Remeras Temáticas</h2>
-          <ul id="lista-remeras" class="list-group mb-3"></ul>
+      <main class="layout-principal">
+        <section class="panel-formulario" aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Agregar Nueva Remera</h2>
+          <form id="form-remera" novalidate>
+            <div class="campo-grupo">
+              <label for="nombre">Nombre de la remera *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ej: Remera Gotham Noir"
+                minlength="4"
+                required
+              />
+            </div>
+
+            <div class="fila-doble">
+              <div class="campo-grupo">
+                <label for="categoria">Categoría temática *</label>
+                <select id="categoria" name="categoria" required>
+                  <option value="Fútbol">Fútbol</option>
+                  <option value="Películas">Películas</option>
+                  <option value="Cómics">Cómics</option>
+                  <option value="Series">Series</option>
+                  <option value="Música">Música</option>
+                </select>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="precio">Precio base (ARS) *</label>
+                <input
+                  type="number"
+                  id="precio"
+                  name="precio"
+                  placeholder="Ej: 29500"
+                  min="1000"
+                  step="100"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="fila-doble">
+              <div class="campo-grupo">
+                <label for="estadoStock">Estado de stock *</label>
+                <select id="estadoStock" name="estadoStock" required>
+                  <option value="disponible">Disponible</option>
+                  <option value="ultimas_unidades">Últimas unidades</option>
+                  <option value="agotada">Agotada</option>
+                </select>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="referenciaCultural">Referencia cultural</label>
+                <input
+                  type="text"
+                  id="referenciaCultural"
+                  name="referenciaCultural"
+                  placeholder="Ej: Batman, Messi, Charly García"
+                />
+              </div>
+            </div>
+
+            <fieldset class="campo-grupo fieldset-talles">
+              <legend>Talles disponibles *</legend>
+              <div class="grupo-checkbox">
+                <label for="talle-s" class="check-item">
+                  <input type="checkbox" id="talle-s" name="talles" value="S" checked />
+                  <span>S</span>
+                </label>
+                <label for="talle-m" class="check-item">
+                  <input type="checkbox" id="talle-m" name="talles" value="M" checked />
+                  <span>M</span>
+                </label>
+                <label for="talle-l" class="check-item">
+                  <input type="checkbox" id="talle-l" name="talles" value="L" />
+                  <span>L</span>
+                </label>
+                <label for="talle-xl" class="check-item">
+                  <input type="checkbox" id="talle-xl" name="talles" value="XL" />
+                  <span>XL</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="campo-grupo">
+              <label for="descripcion">Descripción (opcional)</label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="2"
+                placeholder="Detalles de la tela, estampa o edición..."
+              ></textarea>
+            </div>
+
+            <div
+              id="mensajes-formulario"
+              class="mensajes-estado"
+              role="alert"
+              aria-live="polite"
+            ></div>
+
+            <button type="submit" class="btn btn-primario">
+              Agregar al Catálogo
+            </button>
+          </form>
         </section>
 
-        <button id="btn-promos" class="btn btn-dark">Ver Promoción Especial</button>
-        <div id="resultado" class="mt-3 fw-bold text-success"></div>
+        <section class="panel-catalogo" aria-labelledby="titulo-catalogo">
+          <div class="cabecera-catalogo">
+            <h2 id="titulo-catalogo">Catálogo de Remeras Temáticas</h2>
+            <span id="contador-remeras" class="badge-contador">0 prendas</span>
+          </div>
+
+          <ul id="lista-remeras" class="lista-remeras"></ul>
+
+          <div class="acciones-extra">
+            <button id="btn-promos" type="button" class="btn btn-secundario">
+              Ver Promoción Especial
+            </button>
+            <div id="resultado" class="resultado-promo"></div>
+          </div>
+        </section>
       </main>
     </div>
 
